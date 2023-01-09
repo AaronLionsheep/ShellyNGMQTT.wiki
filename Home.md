@@ -16,6 +16,11 @@ sequenceDiagram
     end
 ```
 
+1. The device is manually turned on (any device-originated change) and a message is sent to the MQTT Broker.
+2. MQTTConnector receives this message through the properly configured topic subscription.
+3. MQTTConnector queues the message for dispatch through Indigo's inter-plugin communication bus.
+4. ShellyNGMQTT continually polls Indigo for queued messages and processes them.
+
 ## Plugin to Shelly Communication
 ```mermaid
 sequenceDiagram
